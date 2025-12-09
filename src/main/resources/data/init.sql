@@ -1,0 +1,1 @@
+insert into TENANT(UID, NAME)VALUES (random_uuid(), 'test')

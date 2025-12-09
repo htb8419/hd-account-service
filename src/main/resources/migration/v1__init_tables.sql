@@ -24,6 +24,7 @@ create table if not exists app_user
     uid uuid not null default random_uuid(),
     username  varchar(60) not null
         constraint user_username_uk unique,
+    password varchar(255) ,
     full_name varchar(60) not null,
     enabled   boolean     not null default true,
     tenant_id integer     not null

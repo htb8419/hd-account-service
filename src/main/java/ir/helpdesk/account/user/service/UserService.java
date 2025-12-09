@@ -2,6 +2,8 @@ package ir.helpdesk.account.user.service;
 
 import ir.helpdesk.account.tenant.service.TenantService;
 import ir.helpdesk.account.user.dto.CreateUserRequest;
+
+import ir.helpdesk.account.user.dto.UserView;
 import ir.helpdesk.account.user.entity.Role;
 import ir.helpdesk.account.user.entity.User;
 import lombok.RequiredArgsConstructor;
@@ -15,6 +17,7 @@ import java.util.stream.Collectors;
 
 @Service
 @RequiredArgsConstructor
+@Transactional(readOnly = true)
 public class UserService {
     private final UserRepository userRepository;
     private final RoleRepository roleRepository;
@@ -33,7 +36,6 @@ public class UserService {
         return userRepository.save(user);
     }
 
-
     public Set<Role> findByUsername(String username) {
         return userRepository.findRolesByUsername(username);
     }
@@ -45,7 +47,7 @@ public class UserService {
                 .collect(Collectors.toSet());
     }
 
-    public UserDto findByUid(UUID userUid) {
-        return null;
+    public UserView findByUid(UUID userUid) {
+        return userRepository.findByUid(userUid);
     }
 }
