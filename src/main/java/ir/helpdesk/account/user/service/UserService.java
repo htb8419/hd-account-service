@@ -60,7 +60,13 @@ public class UserService {
         var context = DynamicQueryService.Context.builder().build();
         return dynamicQueryService.handleQuery(listRequest,
                 User.class,
-                user -> new UserInfo(user.getUsername(), user.getFullName(), user.getEnabled()),
+                cb -> cb.where("tenant").eq(tenantService.getCurrentTenant()),
+                this::toDto,
                 context);
     }
+
+    private UserInfo toDto(User  user) {
+        return  new UserInfo(user.getUsername(), user.getFullName(), user.getEnabled());
+    }
+
 }

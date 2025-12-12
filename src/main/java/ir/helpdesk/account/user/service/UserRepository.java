@@ -17,4 +17,6 @@ public interface UserRepository extends JpaRepository<User, Integer> {
     Set<Role> findRolesByUsername(String username);
 
     UserView findByUid(UUID uid);
+
+    User findUserByUid_AndEnabledIsTrue(UUID uid);
 }
