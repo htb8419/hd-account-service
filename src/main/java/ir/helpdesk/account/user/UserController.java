@@ -1,7 +1,8 @@
 package ir.helpdesk.account.user;
 
+import ir.helpdesk.account.common.dynamicquery.model.DataListRequest;
 import ir.helpdesk.account.user.dto.CreateUserRequest;
-import ir.helpdesk.account.user.dto.UserView;
+import ir.helpdesk.account.user.dto.UserInfo;
 import ir.helpdesk.account.user.service.UserService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
@@ -23,8 +24,14 @@ public class UserController {
     }
 
     @GetMapping("/{userUid}")
-    public ResponseEntity<UserView> getUserInfo(@PathVariable UUID userUid) {
-        UserView userView = userService.findByUid(userUid);
-        return ResponseEntity.ok(userView);
+    public ResponseEntity<UserInfo> getUserInfo(@PathVariable UUID userUid) {
+        var user = userService.findByUid(userUid);
+        return ResponseEntity.ok(user);
+    }
+
+    @PostMapping("/list")
+    public ResponseEntity<?> listUsers(@RequestBody DataListRequest listRequest) {
+        var dataListResponse = userService.list(listRequest);
+        return ResponseEntity.ok(dataListResponse);
     }
 }

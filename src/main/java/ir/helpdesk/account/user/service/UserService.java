@@ -1,8 +1,11 @@
 package ir.helpdesk.account.user.service;
 
+import ir.helpdesk.account.common.dynamicquery.DynamicQueryService;
+import ir.helpdesk.account.common.dynamicquery.model.DataListRequest;
+import ir.helpdesk.account.common.dynamicquery.model.DataListResponse;
 import ir.helpdesk.account.tenant.service.TenantService;
 import ir.helpdesk.account.user.dto.CreateUserRequest;
-
+import ir.helpdesk.account.user.dto.UserInfo;
 import ir.helpdesk.account.user.dto.UserView;
 import ir.helpdesk.account.user.entity.Role;
 import ir.helpdesk.account.user.entity.User;
@@ -22,6 +25,7 @@ public class UserService {
     private final UserRepository userRepository;
     private final RoleRepository roleRepository;
     private final TenantService tenantService;
+    private final DynamicQueryService dynamicQueryService;
 
     @Transactional
     public User createUser(CreateUserRequest request) {
@@ -47,7 +51,16 @@ public class UserService {
                 .collect(Collectors.toSet());
     }
 
-    public UserView findByUid(UUID userUid) {
-        return userRepository.findByUid(userUid);
+    public UserInfo findByUid(UUID userUid) {
+        UserView userView = userRepository.findByUid(userUid);
+        return new UserInfo(userView.getUsername(), userView.getFullName(), userView.getEnabled());
+    }
+
+    public DataListResponse<UserInfo> list(DataListRequest listRequest) {
+        var context = DynamicQueryService.Context.builder().build();
+        return dynamicQueryService.handleQuery(listRequest,
+                User.class,
+                user -> new UserInfo(user.getUsername(), user.getFullName(), user.getEnabled()),
+                context);
     }
 }

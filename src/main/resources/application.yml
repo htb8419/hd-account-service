@@ -12,6 +12,8 @@ spring:
       hibernate:
         show_sql: true
         format_sql: true
+        jdbc:
+            batch_size: 20
   sql:
     init:
       schema-locations: classpath:/migration/*.sql
